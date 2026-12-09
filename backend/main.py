@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.auth_router import router as auth_router
+from backend.books_router import router as books_router
 from backend.config import settings
 from backend.database import Base, engine
 
@@ -31,6 +32,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(books_router)
 
 
 @app.get("/", tags=["System"])

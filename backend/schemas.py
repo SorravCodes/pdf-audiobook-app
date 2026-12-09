@@ -40,3 +40,12 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
+
+
+class BookExtractionResponse(BaseModel):
+    title: str
+    page_count: int
+    language: str
+    character_count: int
+    total_chunks: int
+    preview_text: str
